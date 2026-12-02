@@ -7,27 +7,80 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <header>
-      <img src="icons/icon32.png" alt="" width="20" height="20" />
-      <h1>Group Anchor</h1>
-    </header>
+    <main id="main-view">
+      <header>
+        <img src="icons/icon32.png" alt="" width="20" height="20" />
+        <h1>Group Anchor</h1>
+        <button type="button" id="about-open" class="ghost header-action">About</button>
+      </header>
 
-    <label class="row">
-      <span class="text">
-        <span class="label">Enabled</span>
-        <span class="hint">Keep groups below pinned tabs</span>
-      </span>
-      <input type="checkbox" id="enabled" role="switch" />
-    </label>
+      <label class="row">
+        <span class="text">
+          <span class="label">Enabled</span>
+          <span class="hint">Keep groups below pinned tabs</span>
+        </span>
+        <input type="checkbox" id="enabled" role="switch" />
+      </label>
 
-    <label class="row" id="pause-row">
-      <span class="text">
-        <span class="label">Pause for this window</span>
-        <span class="hint">Until the window closes</span>
-      </span>
-      <input type="checkbox" id="paused" role="switch" />
-    </label>
+      <label class="row" id="pause-row">
+        <span class="text">
+          <span class="label">Pause for this window</span>
+          <span class="hint">Until the window closes</span>
+        </span>
+        <input type="checkbox" id="paused" role="switch" />
+      </label>
+    </main>
 
+    <section id="about-view" aria-labelledby="about-name" hidden>
+      <div class="about-head">
+        <img src="icons/icon48.png" alt="" width="40" height="40" />
+        <div class="about-title">
+          <h1 id="about-name">Group Anchor</h1>
+          <p id="about-tagline" class="secondary"></p>
+          <p id="about-version" class="muted small"></p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <dt>Made by</dt>
+        <dd id="about-org"></dd>
+
+        <dt>Created</dt>
+        <dd id="about-created"></dd>
+
+        <dt>License</dt>
+        <dd>
+          <span id="about-license"></span>
+          <button type="button" id="about-license-toggle" class="ghost" aria-expanded="false"
+            aria-controls="about-license-text">Read it</button>
+        </dd>
+
+        <dt>Support</dt>
+        <dd>
+          <span id="about-email"></span>
+          <span class="actions">
+            <button type="button" id="about-mail" class="ghost">Email</button>
+            <button type="button" id="about-copy-email" class="ghost">Copy</button>
+          </span>
+        </dd>
+
+        <dt>Privacy</dt>
+        <dd id="about-privacy"></dd>
+
+        <dt>Built with</dt>
+        <dd id="about-built" class="secondary"></dd>
+      </dl>
+
+      <div id="about-license-text" class="license" tabindex="0" hidden></div>
+
+      <footer>
+        <span id="about-notice" class="muted small" role="status" aria-live="polite"></span>
+        <button type="button" id="about-copy-details" class="ghost">Copy version details</button>
+        <button type="button" id="about-back" class="primary" title="Back (Esc)">Back</button>
+      </footer>
+    </section>
+
+    <script src="about.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -12,13 +12,17 @@ const zlib = require("zlib");
 const ROOT = path.join(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 
-// Everything the extension loads at runtime. Keep in sync with manifest.json.
+// Everything the extension loads at runtime. Keep in sync with manifest.json
+// and popup.html (tests/about.mjs checks this list). LICENSE is read by the
+// popup's About view.
 const FILES = [
   "manifest.json",
   "background.js",
   "popup.html",
   "popup.js",
   "popup.css",
+  "about.js",
+  "LICENSE",
   "icons/icon16.png",
   "icons/icon32.png",
   "icons/icon48.png",
