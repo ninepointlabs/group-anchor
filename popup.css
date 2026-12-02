@@ -6,6 +6,9 @@
   --track: #d1d5db;
   --accent: #2563eb;
   --knob: #ffffff;
+  --sunken: #f3f4f6;
+  --hover: rgba(17, 24, 39, 0.06);
+  --on-accent: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +20,9 @@
     --track: #4b5563;
     --accent: #60a5fa;
     --knob: #f9fafb;
+    --sunken: #111827;
+    --hover: rgba(243, 244, 246, 0.08);
+    --on-accent: #111827;
   }
 }
 
@@ -116,4 +122,142 @@ input[role="switch"]:checked::after {
 input[role="switch"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Buttons (About). */
+button {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--fg);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+button.ghost {
+  color: var(--accent);
+}
+
+button.ghost:hover {
+  background: var(--hover);
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.header-action {
+  margin-left: auto;
+}
+
+/* About view. */
+[hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.secondary {
+  color: var(--muted);
+}
+
+.small,
+#about-tagline,
+#about-privacy,
+#about-built {
+  font-size: 12px;
+}
+
+.about-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-head img {
+  flex: none;
+}
+
+.about-title h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.about-title p {
+  margin: 2px 0 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 10px;
+  row-gap: 6px;
+  margin: 10px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 1px;
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts dd button {
+  margin-left: -7px;
+}
+
+.facts dd > span + button,
+.facts .actions {
+  display: block;
+}
+
+.facts .actions button + button {
+  margin-left: 0;
+}
+
+.license {
+  margin-top: 10px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  background: var(--sunken);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#about-view footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+#about-notice {
+  margin-right: auto;
 }

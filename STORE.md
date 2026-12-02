@@ -27,7 +27,8 @@ npm run package          # → dist/group-anchor-<version>.zip
 ```
 
 The zip contains only `manifest.json`, `background.js`, `popup.html`,
-`popup.js`, `popup.css` and `icons/`, with no dev files.
+`popup.js`, `popup.css`, `about.js`, `LICENSE` (shown in the popup's About
+view) and `icons/`, with no dev files.
 
 To test the exact upload, unzip it and run the integration test against it:
 

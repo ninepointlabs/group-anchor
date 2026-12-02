@@ -1,6 +1,6 @@
 # Group Anchor privacy policy
 
-_Last updated: 2026-10-26_
+_Last updated: 2026-12-02_
 
 Group Anchor does not collect, store, transmit, sell or share any personal
 data or browsing data.
@@ -34,5 +34,5 @@ address with a new "Last updated" date.
 
 ## Contact
 
-Questions about this policy or the extension: open an issue at
-https://github.com/ninepointlabs/group-anchor/issues
+Questions about this policy or the extension: email help@ninepointlabs.com,
+or open an issue at https://github.com/ninepointlabs/group-anchor/issues

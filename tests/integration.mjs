@@ -229,6 +229,30 @@ check("popup: global toggle writes storage.sync", afterClick.enabled === false);
 check("popup: pause toggle writes storage.session", Object.keys(sess).some((k) => k.startsWith("paused:")), JSON.stringify(sess));
 if (process.env.SCREENSHOT) await page.screenshot({ path: process.env.SCREENSHOT });
 
+// About view: real manifest and the packaged LICENSE, read in the browser.
+const manifest = JSON.parse(fs.readFileSync(path.join(EXT, "manifest.json"), "utf8"));
+await page.click("#about-open");
+await page.waitForSelector("#about-view:not([hidden])");
+const about = await page.evaluate(() => ({
+  version: document.getElementById("about-version").textContent,
+  license: document.getElementById("about-license").textContent,
+  licenseHidden: document.getElementById("about-license-text").hidden,
+  built: document.getElementById("about-built").textContent,
+}));
+await page.click("#about-license-toggle");
+const licenseShown = await page.isVisible("#about-license-text");
+const licenseText = await page.textContent("#about-license-text");
+await page.keyboard.press("Escape");
+const backOnEsc = await page.isVisible("#enabled");
+check(
+  "popup: About shows manifest version and LICENSE",
+  about.version === `Version ${manifest.version}` && about.license === "MIT License, © 2026 Nine Point Labs" &&
+    about.licenseHidden && licenseShown && licenseText.includes("Permission is hereby granted") && /^Manifest V3/.test(about.built),
+  JSON.stringify(about)
+);
+check("popup: Esc leaves About", backOnEsc);
+check("popup: no page errors after About", pageErrors.length === 0, pageErrors.join("; "));
+
 const errs = swLogs.filter((x) => /^(error|warning)/.test(x));
 check("no SW errors/warnings logged", errs.length === 0, errs.join(" | "));
 
